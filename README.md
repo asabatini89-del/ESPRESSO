@@ -43,10 +43,12 @@ Numero WhatsApp: costante `WA` (`393275990381`).
 
 ## Privacy
 
-- Nessun cookie di analisi o pubblicità. Nel browser vengono salvate solo la lingua (`es_lang`) e le scelte privacy (`es_consent`).
+- **Microsoft Clarity** (`zj6ykwuqsd`) e **Google Tag Manager** (`GTM-PSGD7DTX`) vengono caricati **solo dopo il consenso** dato nel banner o in "Privacy settings". Prima del consenso Google Consent Mode v2 è impostato su "denied" (script nell'`<head>`).
+- Categorie: Statistiche (Clarity + tag di analisi in GTM), Marketing (tag pubblicitari in GTM), YouTube. In GTM ogni tag va legato al consenso giusto (`analytics_storage` per le statistiche, `ad_storage` per il marketing).
+- Eventi inviati al `dataLayer` per GTM: `whatsapp_click` (con `wa_location`), `quiz_start`, `quiz_complete` (con le risposte), tutti con `page_language`.
+- Nel browser vengono salvate la lingua (`es_lang`) e le scelte privacy (`es_consent`, versione 2).
 - I video YouTube si caricano solo dopo un clic e il consenso, da `youtube-nocookie.com`. Le anteprime vengono da Google solo dopo il consenso.
 - "Privacy settings" nel footer apre la finestra per dare o revocare il consenso.
-- Se in futuro si aggiungono pixel o strumenti di analisi (Meta, TikTok, Google), servono un banner di consenso e l'aggiornamento della cookie policy **prima** di attivarli.
 
 ## Link per le campagne
 

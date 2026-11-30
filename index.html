@@ -7,6 +7,13 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Espresso Study: your Arabic-speaking partner for studying in Italy. University admission, study visa, Italian courses, scholarships and arrival support for international students.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<!-- Google Consent Mode v2: everything denied until the visitor chooses. Clarity and Tag Manager load only after consent (see "consent" in the main script). -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', functionality_storage:'granted', security_storage:'granted', wait_for_update:500});
+  gtag('js', new Date());
+</script>
 <link rel="preload" href="assets/fonts/alexandria-latin-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/readex-pro-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Fonts are self-hosted (SIL OFL, see assets/fonts/): no requests to Google Fonts -->
@@ -57,6 +64,7 @@
   --shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--f-body);-webkit-font-smoothing:antialiased;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
@@ -106,10 +114,10 @@ img{max-width:100%}
 .langs button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .top .btn{display:none;min-height:42px;padding:.6em 1.1em;font-size:.9rem}
 @media (min-width:900px){.top .btn{display:inline-flex}}
-.nav{display:none;gap:var(--s-5);font-weight:500;font-size:.93rem}
-.nav a{text-decoration:none;color:var(--muted)}
+.nav{display:none;gap:var(--s-4);font-weight:500;font-size:.9rem}
+.nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
 .nav a:hover{color:var(--ink)}
-@media (min-width:1080px){.nav{display:flex}}
+@media (min-width:1180px){.nav{display:flex}}
 
 /* ---------- 1. HERO + QUIZ ---------- */
 .hero{position:relative;overflow:hidden;color:var(--hero-ink);background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,var(--sky-low) 100%);display:flex;flex-direction:column}
@@ -411,6 +419,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 .foot-brand small{display:block;margin-top:.3rem;font:400 .6rem/1.3 var(--f-stamp)}
 .foot-brand small i{font-style:normal}
 
+/* cookie banner (first visit) */
+.cbanner{position:fixed;z-index:70;inset:auto max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));max-width:760px;margin-inline:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 30px 70px -25px rgba(0,0,0,.6);padding:1rem 1.1rem;display:grid;gap:.8rem}
+.cbanner p{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.cbanner p b{color:var(--ink);display:block;font:800 1rem/1.3 var(--f-display);margin-bottom:.2rem}
+.cb-acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cb-acts .btn{min-height:46px;font-size:.9rem;padding:.5em .8em}
+.cb-acts .cb-more{grid-column:1/-1}
+@media (min-width:640px){.cb-acts{grid-template-columns:auto 1fr 1fr}.cb-acts .cb-more{grid-column:auto}}
+
 /* privacy settings dialog */
 .pdlg{border:0;border-radius:var(--r-lg);padding:0;width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .pdlg::backdrop{background:rgba(10,15,42,.55)}
@@ -668,10 +685,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
   </div>
 </footer>
 
+<div class="cbanner" id="cbanner" role="region" aria-labelledby="cb-title" hidden>
+  <p><b id="cb-title" data-i18n="cb_title">Your privacy</b><span data-i18n="cb_text">We'd like to use Microsoft Clarity and Google tools to understand how the site is used and improve it, and marketing tools only if you agree. Technical storage is always on. You can change your choice at any time in Privacy settings.</span> <a href="cookie-policy.html" data-i18n="cookie_link">Cookie Policy</a></p>
+  <div class="cb-acts">
+    <button type="button" class="btn btn-line cb-more" data-open-privacy data-i18n="cb_custom">Customize</button>
+    <button type="button" class="btn btn-navy" data-consent="reject" data-i18n="pd_reject">Reject all</button>
+    <button type="button" class="btn btn-navy" data-consent="accept" data-i18n="pd_accept">Accept all</button>
+  </div>
+</div>
+
 <dialog class="pdlg" id="privacyDlg" aria-labelledby="pd-title">
   <form method="dialog" class="pd-body">
     <h2 id="pd-title" data-i18n="pd_title">Privacy settings</h2>
-    <p data-i18n="pd_text">This site only uses technical browser storage (your language and these choices). It has no analytics or advertising cookies. External content is loaded only if you allow it.</p>
+    <p data-i18n="pd_text">Technical storage (your language and these choices) is always on. Statistics and marketing tools and external content load only if you allow them.</p>
+    <label class="pd-row"><input type="checkbox" id="pd-stats"><span><b data-i18n="pd_stats">Statistics</b><small data-i18n="pd_stats_s">Microsoft Clarity (visit recordings and heatmaps) and analytics tags in Google Tag Manager, to improve the site.</small></span></label>
+    <label class="pd-row"><input type="checkbox" id="pd-mkt"><span><b data-i18n="pd_mkt">Marketing</b><small data-i18n="pd_mkt_s">Advertising and remarketing tags configured in Google Tag Manager, to measure our campaigns.</small></span></label>
     <label class="pd-row"><input type="checkbox" id="pd-media"><span><b data-i18n="pd_media">YouTube videos</b><small data-i18n="pd_media_s">Videos are played from youtube-nocookie.com. YouTube (Google) may set cookies and receive your IP address.</small></span></label>
     <p class="pd-links"><a href="privacy.html" data-i18n="privacy_link">Privacy Policy</a> · <a href="cookie-policy.html" data-i18n="cookie_link">Cookie Policy</a></p>
     <div class="pd-acts">
@@ -779,10 +807,17 @@ en:{
  fin_eye:"Free first consultation",fin_h:"Your journey to Italy starts with a conversation.",fin_lead:"Tell us your plans in Arabic, English or French. We'll tell you honestly what's possible, and how.",fin_cta:"Chat with Espresso Study on WhatsApp",
  foot_about:"Based in Ancona, Italy. Specialised in Arabic-speaking students, open to international students from every country.",foot_links:"Explore",foot_contact:"Contact",foot_follow:"Follow us",
  privacy_link:"Privacy Policy",cookie_link:"Cookie Policy",privacy_settings:"Privacy settings",
- pd_title:"Privacy settings",pd_text:"This site only uses technical browser storage (your language and these choices). It has no analytics or advertising cookies. External content is loaded only if you allow it.",
+ pd_title:"Privacy settings",pd_text:"Technical storage (your language and these choices) is always on. Statistics and marketing tools and external content load only if you allow them.",
  pd_media:"YouTube videos",pd_media_s:"Videos play from youtube-nocookie.com. YouTube (Google) may set cookies and receive your IP address.",
  pd_reject:"Reject all",pd_save:"Save choices",pd_accept:"Accept all",
  pl_rec:"Recommended",pl_rec_why:"The first year is when students need the most help: admission, arrival, permit and scholarship in one path.",
+ cb_title:"Your privacy",
+ cb_text:"We'd like to use Microsoft Clarity and Google tools to understand how the site is used and improve it, and marketing tools only if you agree. Technical storage is always on. You can change your choice at any time in Privacy settings.",
+ cb_custom:"Customize",
+ pd_stats:"Statistics",
+ pd_stats_s:"Microsoft Clarity (visit recordings and heatmaps) and analytics tags in Google Tag Manager, to improve the site.",
+ pd_mkt:"Marketing",
+ pd_mkt_s:"Advertising and remarketing tags configured in Google Tag Manager, to measure our campaigns.",
  greet:"Hello Espresso Study, I'm interested in studying in Italy and would like some guidance."
 },
 ar:{
@@ -819,10 +854,17 @@ ar:{
  fin_eye:"أول استشارة مجانية",fin_h:"رحلتك إلى إيطاليا تبدأ بمحادثة.",fin_lead:"أخبرنا بخططك بالعربية أو الإنجليزية أو الفرنسية، وسنقول لك بصراحة ما هو ممكن، وكيف.",fin_cta:"تحدّث مع Espresso Study على واتساب",
  foot_about:"مقرّنا في أنكونا، إيطاليا. متخصصون في الطلاب الناطقين بالعربية، ومنفتحون على الطلاب الدوليين من كل البلدان.",foot_links:"استكشف",foot_contact:"تواصل معنا",foot_follow:"تابعنا",
  privacy_link:"سياسة الخصوصية (بالإنجليزية)",cookie_link:"سياسة ملفات تعريف الارتباط (بالإنجليزية)",privacy_settings:"إعدادات الخصوصية",
- pd_title:"إعدادات الخصوصية",pd_text:"يستخدم هذا الموقع فقط تخزيناً تقنياً في المتصفح (لغتك وهذه الاختيارات). لا توجد ملفات تعريف ارتباط للتحليلات أو الإعلانات. لا يُحمَّل أي محتوى خارجي إلا بموافقتك.",
+ pd_title:"إعدادات الخصوصية",pd_text:"التخزين التقني (لغتك وهذه الاختيارات) مفعّل دائماً. أدوات الإحصاء والتسويق والمحتوى الخارجي لا تُحمَّل إلا بموافقتك.",
  pd_media:"فيديوهات يوتيوب",pd_media_s:"تُشغَّل الفيديوهات من youtube-nocookie.com. قد يضع يوتيوب (غوغل) ملفات تعريف الارتباط ويتلقى عنوان IP الخاص بك.",
  pd_reject:"رفض الكل",pd_save:"حفظ الاختيارات",pd_accept:"قبول الكل",
  pl_rec:"الخيار الموصى به",pl_rec_why:"السنة الأولى هي الوقت الذي يحتاج فيه الطلاب إلى أكبر قدر من المساعدة: القبول والوصول والإقامة والمنحة في مسار واحد.",
+ cb_title:"خصوصيتك",
+ cb_text:"نودّ استخدام Microsoft Clarity وأدوات Google لفهم طريقة استخدام الموقع وتحسينه، وأدوات التسويق فقط إذا وافقت. التخزين التقني مفعّل دائماً. يمكنك تغيير اختيارك في أي وقت من «إعدادات الخصوصية».",
+ cb_custom:"تخصيص",
+ pd_stats:"الإحصاءات",
+ pd_stats_s:"Microsoft Clarity (تسجيلات الزيارات وخرائط التفاعل) ووسوم التحليل في Google Tag Manager، لتحسين الموقع.",
+ pd_mkt:"التسويق",
+ pd_mkt_s:"وسوم الإعلانات وإعادة الاستهداف المُعدّة في Google Tag Manager، لقياس حملاتنا.",
  greet:"مرحباً Espresso Study، أنا مهتم بالدراسة في إيطاليا وأرغب في الحصول على توجيه."
 },
 fr:{
@@ -859,10 +901,17 @@ fr:{
  fin_eye:"Première consultation gratuite",fin_h:"Ton parcours vers l'Italie commence par une conversation.",fin_lead:"Parle-nous de tes projets en arabe, anglais ou français. On te dit honnêtement ce qui est possible, et comment.",fin_cta:"Discuter avec Espresso Study sur WhatsApp",
  foot_about:"Basés à Ancône, en Italie. Spécialisés dans les étudiants arabophones, ouverts aux étudiants internationaux de tous les pays.",foot_links:"Explorer",foot_contact:"Contact",foot_follow:"Suis-nous",
  privacy_link:"Politique de confidentialité (en anglais)",cookie_link:"Politique cookies (en anglais)",privacy_settings:"Paramètres de confidentialité",
- pd_title:"Paramètres de confidentialité",pd_text:"Ce site utilise seulement un stockage technique dans ton navigateur (ta langue et ces choix). Aucun cookie d'analyse ou de publicité. Les contenus externes ne se chargent que si tu l'autorises.",
+ pd_title:"Paramètres de confidentialité",pd_text:"Le stockage technique (ta langue et ces choix) est toujours actif. Les outils de statistiques et de marketing et les contenus externes ne se chargent que si tu l'autorises.",
  pd_media:"Vidéos YouTube",pd_media_s:"Les vidéos sont lues depuis youtube-nocookie.com. YouTube (Google) peut déposer des cookies et recevoir ton adresse IP.",
  pd_reject:"Tout refuser",pd_save:"Enregistrer",pd_accept:"Tout accepter",
  pl_rec:"Recommandé",pl_rec_why:"La première année est celle où les étudiants ont le plus besoin d'aide : admission, arrivée, titre de séjour et bourse dans un seul parcours.",
+ cb_title:"Ta vie privée",
+ cb_text:"Nous aimerions utiliser Microsoft Clarity et des outils Google pour comprendre l'usage du site et l'améliorer, et des outils marketing seulement si tu es d'accord. Le stockage technique est toujours actif. Tu peux changer d'avis à tout moment dans Paramètres de confidentialité.",
+ cb_custom:"Personnaliser",
+ pd_stats:"Statistiques",
+ pd_stats_s:"Microsoft Clarity (enregistrements de visites et cartes de chaleur) et balises d'analyse dans Google Tag Manager, pour améliorer le site.",
+ pd_mkt:"Marketing",
+ pd_mkt_s:"Balises publicitaires et de remarketing configurées dans Google Tag Manager, pour mesurer nos campagnes.",
  greet:"Bonjour Espresso Study, je souhaite étudier en Italie et j'aimerais être accompagné·e."
 }};
 
@@ -1127,17 +1176,44 @@ function askVideoConsent(box){
   box.querySelector("[data-yt-ok]").focus();
 }
 
-/* consent: only technical storage by default; external media (YouTube) needs an explicit yes */
-const CONSENT_KEY = "es_consent";
+/* consent: technical storage is always on; statistics (Clarity, analytics tags), marketing tags and
+   YouTube load only after an explicit yes. Version 2 added statistics and marketing. */
+const CONSENT_KEY = "es_consent", CONSENT_VERSION = 2;
+const TRACKING = {clarity:"zj6ykwuqsd", gtm:"GTM-PSGD7DTX"};
 let consent = {};
 try { consent = JSON.parse(localStorage.getItem(CONSENT_KEY)) || {}; } catch(e){ consent = {}; }
-function saveConsent(media){
-  consent = {v:1, media:!!media, date:new Date().toISOString()};
+let gtmLoaded = false, clarityLoaded = false;
+function loadGTM(){
+  if (gtmLoaded) return; gtmLoaded = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer",TRACKING.gtm);
+}
+function loadClarity(){
+  if (clarityLoaded) return; clarityLoaded = true;
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", TRACKING.clarity);
+}
+function applyConsent(){
+  const g = v => v ? "granted" : "denied";
+  window.gtag("consent", "update", {analytics_storage:g(consent.stats), ad_storage:g(consent.marketing), ad_user_data:g(consent.marketing), ad_personalization:g(consent.marketing)});
+  if (consent.stats || consent.marketing) loadGTM();
+  if (consent.stats){ loadClarity(); window.clarity("consent"); }
+  else if (window.clarity) window.clarity("consent", false);   // withdrawal: Clarity stops and clears its cookies
+}
+/* decided=false records a single choice (e.g. "play this video") without answering the banner */
+function saveConsent(patch, decided = true){
+  consent = {...consent, ...patch, date:new Date().toISOString()};
+  if (decided) consent.v = CONSENT_VERSION;
   try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); } catch(e){}
+  if (decided){ $("#cbanner").hidden = true; applyConsent(); }
   renderStories();
 }
 function openPrivacy(){
   const d = $("#privacyDlg");
+  $("#pd-stats").checked = !!consent.stats;
+  $("#pd-mkt").checked = !!consent.marketing;
   $("#pd-media").checked = !!consent.media;
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
@@ -1168,7 +1244,12 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
 $("#quiz").addEventListener("click", e => {
   const o = e.target.closest(".opt");
   const focusStep = () => { const h = $("#quiz h3"); if (h) h.focus({preventScroll:true}); };
-  if (o){ quiz.a[o.dataset.k] = o.dataset.v; quiz.step++; renderQuiz(); focusStep(); return; }
+  if (o){
+    quiz.a[o.dataset.k] = o.dataset.v; quiz.step++;
+    if (quiz.step === 1) window.dataLayer.push({event:"quiz_start", page_language: lang});
+    if (quiz.step === 3) window.dataLayer.push({event:"quiz_complete", quiz_field: quiz.a.field, quiz_level: quiz.a.level, quiz_start: quiz.a.start, page_language: lang});
+    renderQuiz(); focusStep(); return;
+  }
   if (e.target.closest("[data-back]")){ quiz.step = Math.max(0, quiz.step-1); renderQuiz(); focusStep(); return; }
   if (e.target.closest("[data-restart]")){ quiz.step = 0; quiz.a = {}; renderQuiz(); focusStep(); }
 });
@@ -1193,8 +1274,8 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-open-privacy]")){ openPrivacy(); return; }
   const c = e.target.closest("[data-consent]");
   if (c){
-    const v = c.dataset.consent;
-    saveConsent(v === "accept" ? true : v === "reject" ? false : $("#pd-media").checked);
+    const v = c.dataset.consent, all = x => ({stats:x, marketing:x, media:x});
+    saveConsent(v === "accept" ? all(true) : v === "reject" ? all(false) : {stats:$("#pd-stats").checked, marketing:$("#pd-mkt").checked, media:$("#pd-media").checked});
     const d = $("#privacyDlg"); if (d.close) d.close(); else d.removeAttribute("open");
   }
 });
@@ -1202,13 +1283,22 @@ $("#storiesGrid").addEventListener("scroll", e => updateCarousel(e.currentTarget
 $("#videoGrid").addEventListener("click", e => {
   if (e.target.closest("[data-yt-ok]")){
     const id = e.target.closest(".vid-box").dataset.vid;
-    saveConsent(true);
+    saveConsent({media:true}, false);
     const fresh = document.querySelector(`.vid-box[data-vid="${id}"]`); if (fresh) playVideo(fresh);
     return;
   }
   const p = e.target.closest("button.vid-play"); if (!p) return;
   const box = p.closest(".vid-box");
   if (consent.media) playVideo(box); else if (!box.querySelector(".vid-consent")) askVideoConsent(box);
+});
+
+if (consent.v === CONSENT_VERSION) applyConsent(); else $("#cbanner").hidden = false;
+
+/* events for Tag Manager (dataLayer only; nothing is sent unless Tag Manager was loaded with consent) */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
+  const sec = a.closest("section, footer, .mbar, header");
+  window.dataLayer.push({event:"whatsapp_click", wa_location: (sec && (sec.id || sec.className.split(" ")[0])) || "page", page_language: lang});
 });
 
 /* phone bar: only while the hero quiz is out of view and before the final call */
